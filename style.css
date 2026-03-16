@@ -1,99 +1,121 @@
-/* Reset */
+:root {
+    --azul-escuro: #004080;
+    --azul-claro: #add8e6;
+    --amarelo: #ffeb3b;
+    --cinza-claro: #f9f9f9;
+}
+
 * {
     margin: 0;
     padding: 0;
     box-sizing: border-box;
+    font-family: sans-serif;
 }
 
 body {
-    font-family: Arial, sans-serif;
-    color: #002147;
-    line-height: 1.6;
+    background-color: var(--cinza-claro);
 }
 
-/* Menu fixo */
+/* Menu */
 header {
-    position: fixed;
-    top: 0;
-    width: 100%;
-    background-color: #002147;
-    color: white;
+    background-color: var(--azul-escuro);
     padding: 15px;
-    text-align: center;
-    z-index: 1000; /* fica acima das seções */
+    position: fixed;
+    width: 100%;
+    top: 0;
+    z-index: 100;
 }
 
-nav input, nav button {
-    padding: 8px;
-    margin: 5px;
-    border-radius: 5px;
-    border: none;
-}
-
-nav button {
-    background-color: #ffd700;
-    cursor: pointer;
-}
-
-/* Seções (slides) */
-.slide {
-    min-height: 100vh; /* ocupa a tela inteira */
+.navbar {
     display: flex;
-    flex-direction: column;
-    justify-content: center;
+    justify-content: space-between;
     align-items: center;
-    text-align: center;
-    padding: 20px;
-    color: #fff; /* texto branco para contraste */
-}
-
-/* Fundos com suas imagens */
-.intro {
-    background: url("imagem1.jpeg") no-repeat center center/cover;
-}
-.desafios {
-    background: url("imagem2.jpeg") no-repeat center center/cover;
-}
-.conclusao {
-    background: url("imagem3.jpeg") no-repeat center center/cover;
-}
-
-/* Caixa escondida */
-.hiddenText {
-    display: none;
-    margin-top: 10px;
-    background: rgba(255,255,255,0.8);
-    color: #002147;
-    padding: 10px;
-    border-radius: 5px;
-}
-
-/* Botões */
-.showMore {
-    background-color: #ffd700;
-    border: none;
-    padding: 10px;
-    margin-top: 10px;
-    cursor: pointer;
-    border-radius: 5px;
-}
-
-/* Rodapé */
-footer {
-    background-color: #002147;
+    max-width: 1100px;
+    margin: 0 auto;
     color: white;
-    text-align: center;
-    padding: 10px;
 }
 
-/* Responsividade */
-@media (max-width: 768px) {
-    nav {
-        display: flex;
-        flex-direction: column;
-        align-items: center;
-    }
-    .slide {
-        padding: 40px 10px;
-    }
+.nav-links {
+    display: flex;
+    list-style: none;
+    gap: 20px;
+}
+
+.nav-links a {
+    color: white;
+    text-decoration: none;
+}
+
+/* Banner Principal com a Imagem 1 */
+.hero {
+    height: 70vh;
+    background: linear-gradient(rgba(0,0,0,0.3), rgba(0,0,0,0.3)), url('1.jpg');
+    background-size: cover;
+    background-position: center;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+    margin-top: 50px;
+}
+
+/* Cards de Informação */
+.container {
+    max-width: 900px;
+    margin: 40px auto;
+    padding: 20px;
+}
+
+.card {
+    background: white;
+    padding: 25px;
+    border-radius: 15px;
+    margin-bottom: 50px;
+    box-shadow: 0 10px 20px rgba(0,0,0,0.05);
+    /* Efeito de aparecer ao rolar */
+    opacity: 0;
+    transform: translateY(50px);
+    transition: all 0.8s ease;
+}
+
+.card.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.img-slide {
+    width: 100%;
+    height: auto;
+    border-radius: 10px;
+    margin-bottom: 20px;
+}
+
+/* Botões interativos */
+.btn-toggle {
+    background-color: var(--amarelo);
+    border: none;
+    padding: 12px 25px;
+    border-radius: 25px;
+    font-weight: bold;
+    cursor: pointer;
+    margin-top: 15px;
+    transition: 0.3s;
+}
+
+.btn-toggle:hover {
+    background-color: var(--azul-claro);
+    transform: scale(1.1);
+}
+
+/* Esconder conteúdo */
+.hidden {
+    display: none;
+}
+
+.info-extra {
+    padding: 15px;
+    background: #f0f8ff;
+    border-left: 4px solid var(--azul-escuro);
+    margin-top: 15px;
 }

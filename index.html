@@ -1,53 +1,80 @@
 <!DOCTYPE html>
-<html lang="pt-BR">
+<html lang="pt-br">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Futuro Sustentável</title>
+    <title>Futuro Sustentável - Trabalho Escolar</title>
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
-    <!-- Menu fixo no topo -->
+
     <header>
-        <nav>
-            <h1>Futuro Sustentável</h1>
-            <input type="text" id="searchBox" placeholder="Pesquisar...">
-            <button id="searchBtn">Buscar</button>
+        <nav class="navbar">
+            <div class="logo">SustentaEdu</div>
+            <ul class="nav-links">
+                <li><a href="#home">Início</a></li>
+                <li><a href="#conteudo">Conteúdo</a></li>
+            </ul>
+            <div class="search-box">
+                <input type="text" id="inputBusca" placeholder="Pesquisar...">
+                <button onclick="buscar()">🔍</button>
+            </div>
         </nav>
     </header>
 
-    <!-- Cada seção é um slide com fundo -->
-    <main>
-        <section class="slide intro">
-            <h2>Introdução</h2>
-            <p>O futuro sustentável busca equilíbrio entre produção e meio ambiente.</p>
-            <button class="showMore">Mostrar mais</button>
-            <div class="hiddenText">
-                <p>Precisamos repensar nossos hábitos e modelos de desenvolvimento.</p>
+    <section id="home" class="hero">
+        <div class="hero-content">
+            <h1>Futuro Sustentável</h1>
+            <p>O equilíbrio entre produção e o nosso planeta.</p>
+        </div>
+    </section>
+
+    <main class="container" id="conteudo">
+        
+        <section class="card">
+            <img src="2.jpg" alt="Ilustração Natureza" class="img-slide">
+            <h2>Preservação de Ecossistemas</h2>
+            <p>Como a biodiversidade sustenta a vida humana.</p>
+            <div class="info-extra hidden" id="info1">
+                A manutenção das florestas é o primeiro passo para garantir recursos hídricos e ar puro para a produção industrial.
             </div>
+            <button class="btn-toggle" onclick="toggleInfo('info1')">Mostrar mais</button>
         </section>
 
-        <section class="slide desafios">
-            <h2>Desafios Atuais</h2>
-            <ul>
-                <li>Consumo excessivo</li>
-                <li>Poluição</li>
-                <li>Desmatamento</li>
-            </ul>
-            <button class="showMore">Mostrar mais</button>
-            <div class="hiddenText">
-                <p>Esses problemas exigem soluções coletivas e urgentes.</p>
+        <section class="card">
+            <img src="3.jpg" alt="Árvores" class="img-slide">
+            <h2>Reflorestamento e Créditos de Carbono</h2>
+            <p>A produção precisa compensar o que retira da terra.</p>
+            <div class="info-extra hidden" id="info2">
+                Empresas modernas investem em plantio de árvores nativas para neutralizar suas emissões de CO2.
             </div>
+            <button class="btn-toggle" onclick="toggleInfo('info2')">Mostrar mais</button>
         </section>
 
-        <section class="slide conclusao">
-            <h2>Conclusão</h2>
-            <p>O futuro depende das nossas escolhas de hoje.</p>
+        <section class="card">
+            <img src="4.jpg" alt="Variedade de árvores" class="img-slide">
+            <h2>Biodiversidade na Indústria</h2>
+            <p>Variedade de espécies e sua importância econômica.</p>
+            <div class="info-extra hidden" id="info3">
+                A biomimética usa modelos da natureza para criar tecnologias industriais mais eficientes e limpas.
+            </div>
+            <button class="btn-toggle" onclick="toggleInfo('info3')">Mostrar mais</button>
         </section>
+
+        <section class="card">
+            <img src="5.jpg" alt="Casa sustentável" class="img-slide">
+            <h2>Moradias e Cidades Verdes</h2>
+            <p>Onde a vida urbana encontra a sustentabilidade.</p>
+            <div class="info-extra hidden" id="info4">
+                Construções com materiais reciclados e painéis solares são o padrão para o futuro das cidades.
+            </div>
+            <button class="btn-toggle" onclick="toggleInfo('info4')">Mostrar mais</button>
+        </section>
+
     </main>
 
     <footer>
-        <p>Trabalho escolar - Giulia | 3º ano</p>
+        <p>&copy; 2024 - Desenvolvido para o Trabalho de Geografia/Biologia</p>
     </footer>
 
     <script src="script.js"></script>
